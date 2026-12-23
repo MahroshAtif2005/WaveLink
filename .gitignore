@@ -15,3 +15,21 @@ htmlcov/
 venv/
 recordings/*.wav
 .DS_Store
+
+# Local tools, caches and environment overrides
+.vscode/
+.idea/
+.tox/
+.nox/
+*.log
+.coverage.*
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Keep personal audio and the live experiment log local
+recordings/**/*.[Ww][Aa][Vv]
+recordings/**/*.m4a
+results/step7_results.csv
+results/step7_results.csv.tmp

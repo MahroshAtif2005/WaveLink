@@ -20,7 +20,7 @@ def make_frame(bits):  # Surround the data with a marker and quiet time.
     return np.concatenate((silence, marker, gap, bits_to_audio(bits), silence))  # Join the frame in playback order.
 
 
-def find_start(recording):  # Estimate the first data sample from the end of the marker.
+def find_start(recording):  # Estimate the first data sample from the start of the marker.
     rate = config.SAMPLE_RATE  # Use the recording's sample rate for all timing.
     window = round(rate * 0.010)  # Listen to 10 ms at a time.
     hop = window // 2  # Move ahead 5 ms so neighboring windows overlap.
@@ -28,17 +28,23 @@ def find_start(recording):  # Estimate the first data sample from the end of the
     for start in range(0, len(recording) - window + 1, hop):  # Slide across the whole recording.
         chunk = recording[start:start + window]  # Take one short piece of sound.
         strengths.append(tone_strength(chunk, config.PREAMBLE_FREQ))  # Measure only the marker pitch.
-    threshold = 0.5 * max(strengths, default=0)  # Half the peak adapts to louder or quieter recordings.
-    active = np.array(strengths) > threshold  # Mark the windows with a strong tone.
-    edges = np.flatnonzero(np.diff(active, prepend=False, append=False))  # Find where each strong stretch starts and stops.
-    runs = edges.reshape(-1, 2)  # Pair each start with its stop.
-    if not len(runs):  # Silence has no strong windows.
-        raise ValueError("No preamble detected. Check the microphone and speaker volume.")  # Avoid guessing a start.
-    first, stop = max(runs, key=lambda pair: pair[1] - pair[0])  # Prefer a sustained tone over a short noise.
-    if (stop - first) * hop < rate * config.PREAMBLE_DURATION / 2:  # Reject bursts much shorter than the marker.
-        raise ValueError("No sustained preamble detected.")  # Stop before reading unrelated sound.
-    end = stop * hop + window // 2  # Use the center of the first quiet window to estimate the end.
-    return end + round(rate * config.GAP_AFTER_PREAMBLE)  # Skip the known gap to reach the first bit.
+
+    count = round(rate * config.PREAMBLE_DURATION / hop)  # A 300 ms marker spans 60 steps of 5 ms.
+    if len(strengths) < count:  # We need enough measurements to test one full marker.
+        raise ValueError("Recording too short to check for a preamble.")
+
+    groups = np.lib.stride_tricks.sliding_window_view(np.array(strengths), count)  # Try every group of 60 readings.
+    sustained = np.median(groups, axis=1).max()  # Find the strongest typical level, ignoring short spikes.
+    noise = np.median(strengths)  # Most of the recording has no marker, so estimate the background here.
+    threshold = max(0.2 * sustained, 10 * noise)  # Require both 20% of the sustained level and 10 times the background.
+
+    for index, group in enumerate(groups):  # Look for the earliest convincing marker.
+        if group[0] <= threshold:  # Only start on a strong reading, never in the silence before it.
+            continue
+        if np.count_nonzero(group > threshold) >= 0.9 * count:  # Allow up to six weak readings out of 60.
+            onset = index * hop + window // 2  # Use the center of the first strong window as the onset.
+            return onset + round(rate * (config.PREAMBLE_DURATION + config.GAP_AFTER_PREAMBLE))  # Skip the marker and gap.
+    raise ValueError("No sustained preamble detected.")  # No group passed the 90% test.
 
 
 # A checksum is a small number we send so the receiver can check for damage.

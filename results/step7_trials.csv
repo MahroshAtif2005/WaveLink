@@ -1,0 +1,14 @@
+timestamp,label,expected_message,decoded_message,bit_errors,total_bits,crc_ok,snr_db,narrowband_snr_db,bit_ms
+20261223_211922_150124,1m,hello reef,hello reef,0,80,True,-2.16,,100
+20261223_212543_653546,1m,hello reef,hello reef,0,80,True,18.29,71.5,100
+20261223_212705_225098,1m,hello reef,hello reef,0,80,True,18.23,71.62,100
+20261223_212815_522756,1m,hello reef,hello reef,0,80,True,18.25,78.81,100
+20261223_213018_761245,3m-invalid,hello reef,,,80,False,,,100
+20261223_213154_343524,3m,hello reef,hello reef,0,80,True,10.44,61.56,100
+20261223_213315_053458,3m,hello reef,,,80,False,,,100
+20261223_213434_081180,3m,hello reef,,,80,False,,,100
+20261223_215134_351408,3m-new,hello reef,hello reef,0,80,True,10.17,58.34,100
+20261223_215226_786285,3m-new,hello reef,hello reef,0,80,True,10.8,58.47,100
+20261223_215410_100332,3m-new,hello reef,hello reef,0,80,True,10.94,70.84,100
+20261223_215917_757475,washroom-open,hello reef,�\x7f�~\x7f�{w��}�\x00 \x07,26,80,False,8.39,62.32,100
+20261223_220048_494046,washroom-open,hello reef,|w�~\x7f�{u��]�\x00&�,19,80,False,8.74,65.72,100
