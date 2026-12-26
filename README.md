@@ -1,8 +1,24 @@
 # WaveLink
 
-WaveLink is a Python acoustic modem built to explore low-cost underwater communication. It converts UTF-8 text into audio tones and recovers the message from a microphone recording. **Testing so far has taken place in air**, using a phone speaker and a MacBook Pro microphone. The planned underwater setup uses a piezoelectric transmitter and a hydrophone.
+WaveLink is a Python modem that sends text through sound to explore low-cost underwater communication.
 
-The main experimental question is how reliably a receiver can distinguish successive tones when sound reflects off nearby surfaces. In three new 3 m trials the receiver recovered every message bit. In two open-door washroom trials, the previous tone often persisted into the next bit, even with high measured signal-to-noise ratio (SNR).
+## Why I'm building this
+
+I'm a computer science (AI) student who loves the ocean. I wanted to understand how underwater robots communicate. I started this personal research project to learn underwater acoustics through hands-on experiments.
+
+## Key findings so far
+
+- WaveLink decoded messages without errors at 1 m and 3 m in air.
+- In the washroom, echoes took 120–160 ms to fade. They carried over into the next 100 ms bit, causing inter-symbol interference.
+- Increasing bit duration from 100 ms to 300 ms cut the washroom bit error rate from 36.67% to 1.67%.
+- Sliding the phone 5 cm shifted the balance between 2500 Hz and 1500 Hz by about 11 dB. Errors flipped from ones read as zeros to zeros read as ones. At +10 cm, two of three messages decoded correctly. This pattern is consistent with multipath fading.
+- The CRC caught all 17 recorded packets with message bit errors.
+
+## Status and next steps
+
+I've finished the in-air experiments. I'm now building a piezo transmitter driven by a PAM8403 amplifier and a piezo hydrophone with an LM358 preamp. I'll use a USB sound card to connect them to the laptop.
+
+I'll test the hardware in a tank first, then in the sea near Ajman. How far can WaveLink send a message through seawater? How do waves and echoes affect decoding?
 
 ## How it works
 
@@ -130,3 +146,13 @@ On December 26, each position had three runs of `hello reef` at 300 ms per bit. 
 At +5 cm, the speaker faced more tile along its fixed axis. A weaker direct path could have given reflections more influence. The 1500 Hz energy fell while 2500 Hz rose relative to the original position, and all 35 errors were zeros read as ones. The reversal at +10 cm is consistent with spatial multipath fading. These measurements cannot establish that line of sight was lost or isolate interference at 2500 Hz from changes at 1500 Hz. Despite the lowest median broadband SNR, +10 cm recovered two packets, suggesting that tone separation also mattered.
 
 ![Individual tone energy ratios and per-frequency energies with group medians](results/step7_position_test.png)
+
+## Author
+
+**Mahrosh Atif**
+
+BSc Computer Science (AI), Heriot-Watt University Dubai
+
+[LinkedIn](https://www.linkedin.com/in/mahrosh-atif/)
+
+Feedback and ideas welcome.
