@@ -74,7 +74,7 @@ The listener saves a timestamped recording under `recordings/` and appends a row
 
 ## Results and limitations
 
-The [13-trial snapshot](results/step7_trials.csv) contains the original outcomes at 100 ms per bit. Three command strings entered as labels were replaced with the documented distances, and nonprinting characters in corrupted text are escaped. Blank readings mean unavailable. The snapshot predates automatic decision-margin logging.
+The [26-trial snapshot](results/step7_trials.csv) includes the original 13 trials below, the December 26 sweep and a separate 1 m check. Labels are cleaned and nonprinting characters escaped. Blank cells indicate unavailable or unmeasured values. The two original washroom trials were replayed to calculate margins and per-bit statistics.
 
 | Condition | Packets passing CRC | Message errors |
 | --- | ---: | --- |
@@ -95,6 +95,23 @@ Broadband SNR counts all frequencies. Narrowband SNR counts the two FSK bins. Bo
 
 The **median tone decision margin** compares the expected tone with its competitor for each message bit, using 10 times the base-10 logarithm of their power ratio. A negative value for a bit means the competing tone was stronger. A positive median can still hide individual errors.
 
-Both washroom trials exceeded 60 dB narrowband SNR. Every message error was a zero read as a one. Shifting the start by 20 ms reduced errors to 20/80 and 9/80. The measured tone decay times of 120–160 ms exceeded the 100 ms bit period, consistent with interference between successive bits. The sample is small, and the longer bit durations remain to be tested in the room.
+Both original washroom trials exceeded 60 dB narrowband SNR. Every message error was a zero read as a one. Shifting the start by 20 ms reduced errors to 20/80 and 9/80. The measured tone decay times of 120–160 ms exceeded the 100 ms bit period, consistent with interference between successive bits.
 
 ![Timing sweeps and measured decay of both data tones in the washroom and a successful 3 m reference](results/step7_washroom_analysis.png)
+
+### Bit-duration sweep
+
+On December 26, three washroom runs per duration sent the same 80-bit message (`hello reef`). The 19:53 check at 1 m is excluded. The final 300 ms measurement at 20:17:41 was recovered from its WAV because it was missing from the live log.
+
+| Bit duration | Errors per run (out of 80) | Median errors | Median of run margins | 1→0 / 0→1 totals | CRC passes |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 100 ms | 40, 26, 22 | 26 | 6.09 dB | 28 / 60 | 0/3 |
+| 150 ms | 21, 11, 4 | 11 | 11.13 dB | 4 / 32 | 0/3 |
+| 200 ms | 0, 10, 1 | 1 | 22.89 dB | 11 / 0 | 1/3 |
+| 300 ms | 3, 1, 0 | 1 | 18.58 dB | 4 / 0 | 1/3 |
+
+Longer bits left more time for echoes to decay. The drop in errors is consistent with reduced inter-symbol interference. At 300 ms the median error count matched 200 ms while the median margin fell. All 15 remaining errors at 200–300 ms were ones read as zeros. Mean received energy in the 2500 Hz bin was lower than in the 1500 Hz bin in all six runs. Frequency-selective fading at 2500 Hz is one possible explanation. These trials cannot separate room effects from speaker or microphone response.
+
+![Individual trials and group medians for message errors and tone decision margin](results/step7_bit_duration_sweep.png)
+
+Run `python scripts/step7_sweep_analysis.py` to print per-run details and regenerate the figure. It replays available local WAVs and uses the snapshot otherwise. Error positions start at 1 in the message, excluding the length and CRC. Each energy value is the mean FFT-bin power over all message bits multiplied by bit duration (full-scale squared seconds), so compare the two frequencies within a run.
