@@ -4,7 +4,7 @@ WaveLink is a Python modem that sends text through sound to explore low-cost und
 
 ## Why I'm building this
 
-I'm a computer science (AI) student who loves the ocean. I wanted to understand how underwater robots communicate. I started this personal research project to learn underwater acoustics through hands-on experiments.
+I'm a Computer Science (AI) student who wants to use technology to help protect and understand the ocean. I've always been curious about how underwater robots communicate, so I started this personal research project to learn underwater acoustics through hands-on experiments.
 
 ## Key findings so far
 
