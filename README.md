@@ -74,7 +74,7 @@ The listener saves a timestamped recording under `recordings/` and appends a row
 
 ## Results and limitations
 
-The [26-trial snapshot](results/step7_trials.csv) includes the original 13 trials below, the December 26 sweep and a separate 1 m check. Labels are cleaned and nonprinting characters escaped. Blank cells indicate unavailable or unmeasured values. The two original washroom trials were replayed to calculate margins and per-bit statistics.
+The [38-trial snapshot](results/step7_trials.csv) includes the original 13 trials below, the December 26 sweep, a separate 1 m check and 12 position trials. Labels are cleaned and nonprinting characters escaped. Blank cells indicate unavailable or unmeasured values. The two original washroom trials were replayed to calculate margins and per-bit statistics.
 
 | Condition | Packets passing CRC | Message errors |
 | --- | ---: | --- |
@@ -115,3 +115,18 @@ Longer bits left more time for echoes to decay. The drop in errors is consistent
 ![Individual trials and group medians for message errors and tone decision margin](results/step7_bit_duration_sweep.png)
 
 Run `python scripts/step7_sweep_analysis.py` to print per-run details and regenerate the figure. It replays available local WAVs and uses the snapshot otherwise. Error positions start at 1 in the message, excluding the length and CRC. Each energy value is the mean FFT-bin power over all message bits multiplied by bit duration (full-scale squared seconds), so compare the two frequencies within a run.
+
+### Position test
+
+On December 26, each position had three runs of `hello reef` at 300 ms per bit. With the laptop fixed near the washroom doorway, the phone slid along the sink toward the door without rotating. The table gives medians of run-level measurements. The ratio is `10 log10(E2500 / E1500)` across the 80 message bits.
+
+| Position | Ratio (dB) | Broadband SNR (dB) | Margin (dB) | Errors per run | CRC passes |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 1 m check | +1.27 | 31.05 | 31.43 | 0, 0, 0 | 3/3 |
+| Original | −3.92 | 18.94 | 14.72 | 0, 3, 0 | 2/3 |
+| +5 cm | +7.19 | 14.82 | 16.77 | 22, 9, 4 | 0/3 |
+| +10 cm | −2.83 | 12.93 | 20.70 | 1, 0, 0 | 2/3 |
+
+At +5 cm, the speaker faced more tile along its fixed axis. A weaker direct path could have given reflections more influence. The 1500 Hz energy fell while 2500 Hz rose relative to the original position, and all 35 errors were zeros read as ones. The reversal at +10 cm is consistent with spatial multipath fading. These measurements cannot establish that line of sight was lost or isolate interference at 2500 Hz from changes at 1500 Hz. Despite the lowest median broadband SNR, +10 cm recovered two packets, suggesting that tone separation also mattered.
+
+![Individual tone energy ratios and per-frequency energies with group medians](results/step7_position_test.png)

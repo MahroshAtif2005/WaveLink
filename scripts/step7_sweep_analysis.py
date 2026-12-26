@@ -53,7 +53,8 @@ def replay(path, row):
 
 def plot(rows):
     # Only the controlled sweep goes into the medians. The earlier trials used a different session.
-    sweep = [r for r in rows if r["timestamp"].startswith(SWEEP)]
+    sweep = [r for r in rows if r["timestamp"].startswith(SWEEP)
+             and r["label"] == f"washroom-{r['bit_ms']}ms"]
     durations = sorted({int(r["bit_ms"]) for r in sweep})
     fig, axes = plt.subplots(2, 1, figsize=(9, 7), sharex=True)
     fig.suptitle("WaveLink  /  Washroom bit-duration sweep", fontsize=17, weight="bold", x=.11, ha="left")
