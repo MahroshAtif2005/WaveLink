@@ -14,7 +14,7 @@ Could I receive a WaveLink packet on a piezo disc I soldered myself, first in ai
 | First piezo disc | Early cable joints |
 | --- | --- |
 | ![Discoloured piezo disc beside a red wire](../images/2027-01-01_first_disc_overheated.jpg) | ![Red and white cable with exposed solder joints at the jack](../images/2027-01-01_early_cable_joints.jpg) |
-| My first soldering attempt: too much heat discoloured the disc and it stopped working properly. | Early hand-soldered cable joints: loose, messy contacts like these caused hum and weak signals, which pushed me to switch to a factory aux cable. |
+| My first soldering attempt: too much heat discoloured the disc and it stopped working properly. | Early hand-soldered cable joints. Finger tests showed weak and noisy contacts, and I traced a broken conductor in this cable, so I switched to a factory aux cable to rule out the wiring as a variable and focus on the receiver. |
 
 ## Hardware setup
 
