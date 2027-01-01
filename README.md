@@ -4,6 +4,11 @@ WaveLink is a Python modem that sends text through sound to explore low-cost und
 
 **Latest results (1 Jan 2027)** · [A hand-soldered piezo receiver decoded all six underwater packets at about 20 cm and 30 cm in a tap-water tub, with zero message bit errors.](docs/experiments/2027-01-01_hardware_receiver_and_water_test.md)
 
+<p align="center">
+  <img src="docs/images/2027-01-01_soldering.jpg" width="640" alt="Hands holding a soldering iron and feeding solder onto a cable joint"><br>
+  <em>Soldering the cable joints.</em>
+</p>
+
 ## Why I'm building this
 
 I'm a Computer Science (AI) student who wants to use technology to help protect and understand the ocean. I've always been curious about how underwater robots communicate, so I started this personal research project to learn underwater acoustics through hands-on experiments.

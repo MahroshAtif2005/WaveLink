@@ -4,6 +4,18 @@
 
 Could I receive a WaveLink packet on a piezo disc I soldered myself, first in air and then underwater?
 
+## Hardware build
+
+<p align="center">
+  <img src="../images/2027-01-01_soldering.jpg" width="640" alt="Hands holding a soldering iron and feeding solder onto a cable joint"><br>
+  <em>Soldering the cable joints.</em>
+</p>
+
+| First piezo disc | Early cable joints |
+| --- | --- |
+| ![Discoloured piezo disc beside a red wire](../images/2027-01-01_first_disc_overheated.jpg) | ![Red and white cable with exposed solder joints at the jack](../images/2027-01-01_early_cable_joints.jpg) |
+| My first soldering attempt: too much heat discoloured the disc and it stopped working properly. | Early hand-soldered cable joints: loose, messy contacts like these caused hum and weak signals, which pushed me to switch to a factory aux cable. |
+
 ## Hardware setup
 
 - Receiver: piezo disc with the green aux wire soldered to the centre electrode (signal) and black to the brass back (ground). I covered the joints with hot glue.
