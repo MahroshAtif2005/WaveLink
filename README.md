@@ -4,15 +4,18 @@ WaveLink is a Python modem that sends text through sound to explore low-cost und
 
 **Latest results (1 Jan 2027)** · [A hand-soldered piezo receiver decoded all six underwater packets at about 20 cm and 30 cm in a tap-water tub, with zero message bit errors.](docs/experiments/2027-01-01_hardware_receiver_and_water_test.md)
 
-<p align="center">
-  <img src="docs/images/2027-01-01_tub_setup.jpg" width="360" alt="Bagged phone and piezo receiver in a tub of tap water, with the laptop behind them"><br>
-  <em>My first underwater test with a phone and a hand-soldered piezo receiver.</em>
-</p>
-
-<p align="center">
-  <img src="docs/images/2027-01-01_soldering.jpg" width="640" alt="Hands holding a soldering iron and feeding solder onto a cable joint"><br>
-  <em>Soldering the cable joints.</em>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="300">
+      <img src="docs/images/2027-01-01_tub_setup_readme.jpg" height="280" alt="Bagged phone and piezo receiver in a tub of tap water, with the laptop behind them"><br>
+      <sub><em>My first underwater test: phone and hand-soldered piezo receiver in a tap-water tub.</em></sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/images/2027-01-01_soldering.jpg" height="280" alt="Hands holding a soldering iron and feeding solder onto a cable joint"><br>
+      <sub><em>Soldering the cable joints.</em></sub>
+    </td>
+  </tr>
+</table>
 
 ## Why I'm building this
 
