@@ -5,6 +5,11 @@ WaveLink is a Python modem that sends text through sound to explore low-cost und
 **Latest results (1 Jan 2027)** · [A hand-soldered piezo receiver decoded all six underwater packets at about 20 cm and 30 cm in a tap-water tub, with zero message bit errors.](docs/experiments/2027-01-01_hardware_receiver_and_water_test.md)
 
 <p align="center">
+  <img src="docs/images/2027-01-01_tub_setup.jpg" width="360" alt="Bagged phone and piezo receiver in a tub of tap water, with the laptop behind them"><br>
+  <em>My first underwater test with a phone and a hand-soldered piezo receiver.</em>
+</p>
+
+<p align="center">
   <img src="docs/images/2027-01-01_soldering.jpg" width="640" alt="Hands holding a soldering iron and feeding solder onto a cable joint"><br>
   <em>Soldering the cable joints.</em>
 </p>
@@ -20,12 +25,14 @@ I'm a Computer Science (AI) student who wants to use technology to help protect 
 - Increasing bit duration from 100 ms to 300 ms cut the washroom bit error rate from 36.67% to 1.67%.
 - Sliding the phone 5 cm shifted the balance between 2500 Hz and 1500 Hz by about 11 dB. Errors flipped from ones read as zeros to zeros read as ones. At +10 cm, two of three messages decoded correctly. This pattern is consistent with multipath fading.
 - The CRC caught all 17 recorded packets with message bit errors.
+- My hand-soldered piezo receiver picked up the 2500 Hz tone about 35 dB above the background. In air, it decoded `hello reef` with 0/80 bit errors.
+- In a tub of tap water, all 6 packets decoded with zero bit errors, three at about 20 cm and three at about 30 cm. Median decision margins ranged from 51 to 61 dB. Distance had no clear effect at this scale. With the phone silent, the receiver detected no packet. [1 Jan experiment log](docs/experiments/2027-01-01_hardware_receiver_and_water_test.md)
 
 ## Status and next steps
 
-I've finished the in-air experiments. I'm now building a piezo transmitter driven by a PAM8403 amplifier and a piezo hydrophone with an LM358 preamp. I'll use a USB sound card to connect them to the laptop.
+I've finished the in-air experiments and my first underwater tub test. Next I'll build a piezo transmitter driven by a PAM8403 amplifier. If the decision margin drops, I'll try an LM358 preamp on the receiver.
 
-I'll test the hardware in a tank first, then in the sea near Ajman. How far can WaveLink send a message through seawater? How do waves and echoes affect decoding?
+Then I'll test WaveLink in the sea near Ajman. How far can WaveLink send a message through seawater? How do waves and echoes affect decoding?
 
 ## How it works
 
@@ -52,6 +59,8 @@ python scripts/step3_text_bits.py
 The last command is a silent check. Expect 80 message bits, the recovered text `hello reef` and `Round trip OK`, followed by a deliberately corrupted example.
 
 The audio experiments select devices named **MacBook Pro Speakers** and **MacBook Pro Microphone**. Allow microphone access for the app running Python when prompted. To see available devices, run `python -m sounddevice`. Start with a comfortable speaker volume.
+
+For the hardware tests, I plugged the piezo receiver into a USB sound adapter. I selected it with `--device "USB Audio"` in my local version of `scripts/step7_listen.py`. The version on GitHub doesn't support this flag yet.
 
 ## Experiments
 
