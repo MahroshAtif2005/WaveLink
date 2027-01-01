@@ -23,7 +23,7 @@ Could I receive a WaveLink packet on a piezo disc I soldered myself, first in ai
 - Transmitter: phone speaker playing the 300 ms per bit WAV for `hello reef`. The two data tones were 1500 and 2500 Hz. The preamble was 4000 Hz.
 - Water setup: a plastic tub about 31–34 cm across, tap water and two ziplock bags. I pressed out the air and sealed the disc and phone separately. Both rested on the bottom.
 
-![Bagged phone and wired piezo disc on opposite sides of the plastic tub, with the laptop screen blurred](../images/2027-01-01_tub_setup.jpg)
+![Bagged phone and wired piezo disc on opposite sides of the plastic tub, with a spectrogram on the laptop screen](../images/2027-01-01_tub_setup.jpg)
 
 ## Method
 
